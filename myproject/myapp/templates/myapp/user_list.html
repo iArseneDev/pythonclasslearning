@@ -1,0 +1,36 @@
+<h2>All Users</h2>
+
+<table border="1" cellpadding="8">
+    <tr>
+        <th>Username</th>
+        <th>Email</th>
+        <th>Posts</th>
+        <th>Action</th>
+        <th>Profile</th>   
+    </tr>
+
+    {% for user in users %}
+    <tr>
+        <td>{{ user.username }}</td>
+        <td>{{ user.email }}</td>
+        <td><a href="{% url 'user_posts' user.id %}">{{ u.posts.count }} post(s)</a></td>
+
+        <td>
+            {% if user.profile %}
+                ✓ Profile Exists
+            {% else %}
+                ✗ No Profile
+            {% endif %}
+        </td>
+
+        <td>
+            {% if user.profile %}
+                <a href="{% url 'profile_detail' user.profile.pk %}">View</a> |
+                <a href="{% url 'profile_update' user.profile.pk %}">Edit</a>
+            {% else %}
+                <a href="{% url 'profile_create' user.id %}">Create Profile</a>
+            {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+</table>

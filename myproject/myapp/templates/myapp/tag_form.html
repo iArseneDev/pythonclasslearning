@@ -1,0 +1,9 @@
+{% block title %}Tag form {% endblock %}
+{% block content %}
+
+<form method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Save Tag</button>
+</form>
+{% endblock %}
