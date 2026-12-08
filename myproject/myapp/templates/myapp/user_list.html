@@ -1,5 +1,7 @@
-<h2>All Users</h2>
 
+{% extends "myapp/base.html" %}
+{% block content %}
+<h2>All Users</h2>
 <table border="1" cellpadding="8">
     <tr>
         <th>Username</th>
@@ -34,3 +36,5 @@
     </tr>
     {% endfor %}
 </table>
+
+{% endblock%}

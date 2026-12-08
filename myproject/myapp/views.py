@@ -3,10 +3,9 @@ from django.contrib.auth.models import User
 from .models import Profile, Post, Tag
 from .forms import ProfileForm, PostForm, TagForm
 
-
 def home(request):
-    return render(request, 'myapp/base.html')
-
+    posts = Post.objects.all().select_related('author')
+    return render(request, 'myapp/base.html', {"posts": posts})
 
 def user_list(request):
     users = User.objects.all().select_related('profile')
@@ -129,5 +128,5 @@ def tag_create(request):
 def tag_detail(request, pk):
     tag = get_object_or_404(Tag, pk=pk)
     posts = tag.posts.select_related("author")
-    coontext = {"tag": tag, "posts": posts}
+    context = {"tag": tag, "posts": posts}
     return render(request, "myapp/tag_detail.html", context)

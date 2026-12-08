@@ -1,6 +1,14 @@
 {% block title %}Tag form {% endblock %}
 {% block content %}
 
+<style>
+    button{
+        font: 15px;
+        border: solid blue;
+        border-radius: 5px;
+    }
+</style>
+
 <form method="POST">
     {% csrf_token %}
     {{ form.as_p }}

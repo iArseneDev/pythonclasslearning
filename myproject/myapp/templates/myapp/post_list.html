@@ -1,14 +1,34 @@
 {% extends "myapp/base.html" %}
 {% block title %}Posts{% endblock %}
 {% block content %}
+
+<style>
+    h2{ color: black; font-size: 40px; text-align: center; text-decoration: underline}
+    a { color: black; text-decoration: none }
+    h3{ color: blue;}
+
+    #post{
+        border: 2px;
+        margin: 10px;
+        max-width: fit-content;
+        height: fit-content;
+        background-color: burlywood;
+    }
+</style>
 <h2>All posts</h2>
-<p>To write a post, choose an author in the
-<a href="{% url 'user_list' %}">user list</a>.</p>
+
+<p><strong style="color: red;">NOTICE: </strong> To write a post, choose an author in the
+<a href="{% url 'user_list' %}" style="text-decoration: none; background-color: coral; border: 5px solid black;">user list</a>.</p>
+<div class="posts">
+    <div class="post">
 {% for post in posts %}
+
 <h3><a href="{% url 'post_detail' post.pk %}">{{ post.title }}</a></h3>
-<p>by {{ post.author.username }},
-{{ post.created_at|date:"d M Y" }}</p>
+<p>Posted by {{ post.author.username }},
+Created at {{ post.created_at|date:"d M Y" }}</p>
 {% empty %}
 <p>No posts yet.</p>
 {% endfor %}
+    </div>
+</div>
 {% endblock %}
